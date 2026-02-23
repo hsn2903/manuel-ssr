@@ -6,11 +6,12 @@ const App = require("./App.jsx").default;
 
 const app = express();
 
+// 1. Tell Express to serve static files (like our bundle) from the 'public' directory
+app.use(express.static("public"));
+
 app.get("/", (req, res) => {
-  // 1. Convert the React component tree into a static HTML string
   const appHtml = renderToString(React.createElement(App));
 
-  // 2. Inject that string into a standard HTML template
   const htmlTemplate = `
     <!DOCTYPE html>
     <html lang="en">
@@ -21,11 +22,12 @@ app.get("/", (req, res) => {
       </head>
       <body>
         <div id="root">${appHtml}</div>
+        
+        <script src="/bundle.js"></script>
       </body>
     </html>
   `;
 
-  // 3. Send the fully formed HTML to the browser
   res.send(htmlTemplate);
 });
 
